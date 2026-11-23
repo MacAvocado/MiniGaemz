@@ -4,10 +4,9 @@ currentPage="#page1"
 
 //P5 setup() bliver kaldt EN gang før siden vises 
 function setup(){
-    setTimeout(()=>{
-        select('#splash').addClass('rulletOp')
-    },5000)
+    startSplash()
 
+    
 }
 
 function draw(){
@@ -23,5 +22,14 @@ function startCaK(){
         
         i++
     }
+}
+
+function startSplash(){
+    select('#splash').removeClass('rulletOp')
+    shiftPage('#page1')
+    
+    setTimeout(()=>{
+        select('#splash').addClass('rulletOp')
+    },5000)
 }
 
