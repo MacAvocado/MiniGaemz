@@ -1,11 +1,22 @@
-var canvas = select("#defaultCanvas0")
+var canvas
 var timeInGame =21000
 currentPage="#page1"
+
+//--- AUDIOS ---
+var theme
+
 
 //P5 setup() bliver kaldt EN gang før siden vises 
 function setup(){
     startSplash()
+    canvas = createCanvas(windowWidth, windowHeight)
+    
+    playSound(theme, 'assets/sounds/theme.mp3', 0.15, true)
 
+    select('#btn1').mousePressed(()=>{
+        select('#page2').child(canvas)
+        shiftPage('#page2')
+    })
     
 }
 
@@ -33,3 +44,10 @@ function startSplash(){
     },5000)
 }
 
+function playSound(n, sound, vol, loop = false){
+    n = new Audio(sound)
+    n.loop = loop
+    n.volume = vol
+    
+    if(n.paused) n.play()
+}
