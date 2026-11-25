@@ -280,3 +280,16 @@ class Firebase {
     })
   }
 }
+
+class Box {
+  constructor(x, y, w, h, col, xSpeed, ySpeed, bounds){
+    this.width = w
+    this.height = h
+    this.position = createVector(x,y)
+    this.velocity = createVector(xSpeed || 0, ySpeed || 0)
+    this.col = null
+
+    if(col) this.col = col
+    this.bounds = bounds || [false, false, false, false]
+  }
+}
