@@ -292,4 +292,9 @@ class Box {
     if(col) this.col = col
     this.bounds = bounds || [false, false, false, false]
   }
+
+  show(){
+    fill(this.col)
+    rect(this.position.x, this.position.y, this.width, this.height)
+  }
 }

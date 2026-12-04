@@ -1,41 +1,13 @@
-var canvas
-var timeInGame = 21000
-currentPage = "#page1"
-
-//--- BALLS ---
-var spring
-
-//--- AUDIOS ---
-var theme
-
-//--- IMAGE ---
-var nY
+var canvas = select("#defaultCanvas0")
+var timeInGame =21000
 
 //P5 setup() bliver kaldt EN gang før siden vises 
-function setup() {
-    startSplash()
-
-    //--- BALLS ---
-    spring = new SpringBall(400, 420, 80, null, 120, '#87ceeb')
-
-    //--- CANVAS SHIT ---
-    nY = loadImage('assets/images/New York.jpg')
-    canvas = createCanvas(windowWidth, windowHeight)
-
-
-    playSound(theme, 'assets/sounds/theme.mp3', 0.25, true)
-
-    select('#btn1').mousePressed(() => {
-        select('#page2').child(canvas)
-        shiftPage('#page2')
-    })
-
+function setup(){
 }
 
-function draw() {
+function draw(){
+    if(currentPage){
 
-    if (currentPage == "#page2") {
-        startTower()
     }
 }
 
