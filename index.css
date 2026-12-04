@@ -115,6 +115,8 @@ body,
 
 #page2{
     background-image: url(./assets/images/9-11.jpg);
+    background-size: 100%;
+    background-position: center;
 }
 
 .startbtn {
