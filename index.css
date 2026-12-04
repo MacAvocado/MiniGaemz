@@ -59,7 +59,7 @@ body,
         transform: translateX(70vw) rotate(180deg);
     }
 
-    100%{
+    100% {
         transform: translateX(0);
     }
 
@@ -81,7 +81,7 @@ body,
     background-position: center;
 }
 
-#page1 #G4G{
+#page1 #G4G {
     height: 20vh;
 }
 
@@ -113,10 +113,11 @@ body,
     place-items: center;
 }
 
-#page2{
+#page3 {
     background-image: url(./assets/images/9-11.jpg);
     background-size: 100%;
     background-position: center;
+    grid-template-rows: 2fr 2fr 1fr;
 }
 
 .startbtn {
@@ -125,4 +126,28 @@ body,
     background-color: whitesmoke;
     border-radius: 0.7rem;
     border: 0.2rem black solid;
+}
+
+.backBtn {
+    height: 40%;
+    width: 10%;
+    background-color: whitesmoke;
+    border-radius: 0.7rem;
+    border: 0.2rem black solid;
+}
+
+#page3 h1 {
+    background-color: rgba(0, 0, 0, 0.8);
+    color: whitesmoke;
+    border-radius: 0.7rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+#page3 #towerPnt {
+    background-color: rgba(0, 0, 0, 0.8);
+    color: whitesmoke;
+    border-radius: 0.7rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
 }

@@ -1,6 +1,6 @@
 var canvas
 var timeInGame = 21000
-currentPage = "#page1"
+currentPage = "#splash"
 var gravity
 
 //--- BALLS ---
@@ -39,14 +39,22 @@ function setup() {
     select('#btn1').mousePressed(() => {
         shiftPage('#page2')
         select('#page1').removeClass('show')
+        console.log(currentPage)
         select('#page2').child(canvas)
         towerPnt = 0
         
         startTimer(10,0,'top-right', ()=>{
             shiftPage('#page3')
+            select('#page2').removeClass('show')
             console.log('FÆRRDDIIIIIIIIIII')
             selectAll('.timer').map(el => el.remove())
+            select('#towerPnt').html(`Du fik ${towerPnt} point!!!`)
         })
+    })
+
+    select('#towerBack').mousePressed(()=>{
+        shiftPage('#page1')
+        select('#page3').removeClass('show')
     })
 }
 
@@ -71,11 +79,12 @@ function startCaK() {
 
 function startSplash() {
     select('#splash').removeClass('rulletOp')
-    shiftPage('#page1')
-
+    
     setTimeout(() => {
+        shiftPage('#page1')
+        select('#splash').removeClass('show')
         select('#splash').addClass('rulletOp')
-    }, 100)
+    }, 5000)
 }
 
 function playSound(n, sound, vol, loop = false) {
