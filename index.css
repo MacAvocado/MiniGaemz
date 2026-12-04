@@ -113,6 +113,10 @@ body,
     place-items: center;
 }
 
+#page2{
+    background-image: url(./assets/images/9-11.jpg);
+}
+
 .startbtn {
     height: 60%;
     width: 60%;

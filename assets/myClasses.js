@@ -1,76 +1,76 @@
 class Ball {
-  constructor(x, y, r, img, col, xSpeed, ySpeed, bounds){ 
+  constructor(x, y, r, img, col, xSpeed, ySpeed, bounds) {
     this.diam = r
     this.velocity = createVector(xSpeed || 0, ySpeed || 0)
     this.position = createVector(x, y)
     this.img = null
     this.col = null
-    if(typeof img === 'string'){
+    if (typeof img === 'string') {
       this.col = img
-    } else if(img){
+    } else if (img) {
       this.img = img
     }
-    if(col) this.col = col
+    if (col) this.col = col
     this.bounds = bounds || [false, false, false, false]
     this.mass = this.diam
     this.fixed = false
   }
-  update(){
+  update() {
     this.position.add(this.velocity)
   }
-  show(){
-    if(this.img){
+  show() {
+    if (this.img) {
       imageMode(CENTER)
       image(this.img, this.position.x, this.position.y, this.diam, this.diam)
-    }else if(this.col){
+    } else if (this.col) {
       noStroke()
       fill(this.col)
       circle(this.position.x, this.position.y, this.diam)
     }
   }
-  constrain(){
+  constrain() {
     var r = this.diam / 2
     var b = this.bounds
-    if(b[0] && this.position.x < r){
+    if (b[0] && this.position.x < r) {
       this.position.x = r
       this.velocity.x *= -1
     }
-    if(b[1] && this.position.x > width - r){
+    if (b[1] && this.position.x > width - r) {
       this.position.x = width - r
       this.velocity.x *= -1
     }
-    if(b[2] && this.position.y < r){
+    if (b[2] && this.position.y < r) {
       this.position.y = r
       this.velocity.y *= -1
     }
-    if(b[3] && this.position.y > height - r){
+    if (b[3] && this.position.y > height - r) {
       this.position.y = height - r
       this.velocity.y *= -1
     }
   }
-  hit(anotherBall){
+  hit(anotherBall) {
     var b = anotherBall
     var totalR = (this.diam + b.diam) / 2
     var d = dist(this.position.x, this.position.y, b.position.x, b.position.y)
     return d <= totalR
   }
 
-  bounce(other){
+  bounce(other) {
     // --- FASE 1: Rører de hinanden? ---
     var normal = p5.Vector.sub(this.position, other.position)
     var afstand = normal.mag()
-    if(afstand === 0) normal.set(1, 0) // Undgå at dele med 0, hvis de ligger præcis oven i hinanden
+    if (afstand === 0) normal.set(1, 0) // Undgå at dele med 0, hvis de ligger præcis oven i hinanden
     else normal.normalize()
 
     var overlap = (this.diam + other.diam) / 2 - afstand
-    if(overlap <= 0) return // De rører ikke hinanden, afbryd.
+    if (overlap <= 0) return // De rører ikke hinanden, afbryd.
 
     // --- FASE 2: Skub dem fra hinanden (så de ikke sidder fast) ---
     // Vi bruger invers masse. Fixed bolde har værdien 0 og lader sig ikke rykke.
     var invM1 = this.fixed ? 0 : 1 / this.mass
     var invM2 = other.fixed ? 0 : 1 / other.mass
     var sumInvM = invM1 + invM2
-    if(sumInvM === 0) return // Begge bolde er fixed, vi stopper her.
+    if (sumInvM === 0) return // Begge bolde er fixed, vi stopper her.
 
     // Skub boldene væk fra hinanden, proportionelt med hvor "lette" de er.
     this.position.add(p5.Vector.mult(normal, overlap * (invM1 / sumInvM)))
@@ -82,7 +82,7 @@ class Ball {
     var fartModHinanden = relativHastighed.dot(normal)
 
     // Hvis de allerede bevæger sig væk fra hinanden, skal vi ikke gøre mere.
-    if(fartModHinanden >= 0) return
+    if (fartModHinanden >= 0) return
 
     // Udregn stød-kraften (impuls). Tallet 2 betyder 100% elastisk stød (ingen energi går tabt).
     var stødKraft = -(2 * fartModHinanden) / sumInvM
@@ -96,23 +96,23 @@ class Ball {
   }
 }
 
-class JumpingBall extends Ball{
-  constructor(x, y, r, img, jump, col, bounds){
+class JumpingBall extends Ball {
+  constructor(x, y, r, img, jump, col, bounds) {
     super(x, y, r, img, col, 0, 0, bounds || [false, false, false, true])
     this.jumpForce = jump
   }
-  update(){
+  update() {
     this.velocity.add(gravity)
     this.velocity.y *= friction
     super.update()
   }
-  jump(){
+  jump() {
     this.velocity.y -= this.jumpForce
   }
 }
 
-class SpringBall extends Ball{
-  constructor(x, y, r, img, maxDragDist, col, bounds){
+class SpringBall extends Ball {
+  constructor(x, y, r, img, maxDragDist, col, bounds) {
     super(x, y, r, img, col, 0, 0, bounds)
     this.start = createVector(x, y)
     this.maxDragDist = maxDragDist
@@ -121,16 +121,16 @@ class SpringBall extends Ball{
     this.hasHit = false
   }
 
-  drag(){
+  drag() {
     var mouse = createVector(mouseX, mouseY)
     mouse.sub(this.start)
-    if(mouse.mag() > this.maxDragDist) mouse.setMag(this.maxDragDist)
+    if (mouse.mag() > this.maxDragDist) mouse.setMag(this.maxDragDist)
     this.position = this.start.copy()
     this.position.add(mouse)
     this.isDragging = true
   }
 
-  launch(){
+  launch() {
     this.velocity = this.start.copy()
     this.velocity.sub(this.position)
     this.velocity.mult(0.15) // 0.15 dæmper farten, så bolden ikke flyver for hurtigt
@@ -138,7 +138,7 @@ class SpringBall extends Ball{
     this.isDragging = false
   }
 
-  reset(){
+  reset() {
     this.position = this.start.copy()
     this.velocity = createVector(0, 0)
     this.isFlying = false
@@ -146,56 +146,56 @@ class SpringBall extends Ball{
     this.hasHit = false
   }
 
-  update(){
-    if(!this.isFlying) return
+  update() {
+    if (!this.isFlying) return
     this.velocity.add(gravity)
     super.update()
   }
 
-  show(){
+  show() {
     noFill()
     stroke(255, 70)
     strokeWeight(1)
     circle(this.start.x, this.start.y, this.maxDragDist * 2)
-    if(this.isDragging){
+    if (this.isDragging) {
       line(this.start.x, this.start.y, this.position.x, this.position.y)
     }
     super.show()
   }
 }
 
-class MovingBall extends Ball{
-  constructor(x, y, r, img, speed, col, bounds){
+class MovingBall extends Ball {
+  constructor(x, y, r, img, speed, col, bounds) {
     super(x, y, r, img, col, 0, 0, bounds)
     this.speed = speed
     this.heading = createVector(1, 0)
   }
 
-  left(){
+  left() {
     this.heading.x -= 0.1
   }
-  right(){
+  right() {
     this.heading.x += 0.1
   }
-  up(){
+  up() {
     this.heading.y -= 0.1
   }
-  down(){
+  down() {
     this.heading.y += 0.1
   }
-  forward(){
+  forward() {
     this.velocity.set(this.heading.x * this.speed, this.heading.y * this.speed)
   }
-  back(){
+  back() {
     this.velocity.set(this.heading.x * -this.speed, this.heading.y * -this.speed)
   }
 
-  update(){
+  update() {
     this.heading.normalize()
     super.update()
   }
 
-  show(){
+  show() {
     super.show()
     var tip = this.heading.copy().setMag(this.diam)
     stroke(0)
@@ -204,14 +204,14 @@ class MovingBall extends Ball{
   }
 }
 
-class ShootingBall extends MovingBall{
-  constructor(x, y, r, img, speed, bulletSpeed, col, bounds){
+class ShootingBall extends MovingBall {
+  constructor(x, y, r, img, speed, bulletSpeed, col, bounds) {
     super(x, y, r, img, speed, col, bounds)
     this.bulletSpeed = bulletSpeed
     this.bullets = []
   }
 
-  shoot(){
+  shoot() {
     this.bullets.push(new Bullet(
       this.position.x + this.heading.x * this.diam,
       this.position.y + this.heading.y * this.diam,
@@ -221,24 +221,24 @@ class ShootingBall extends MovingBall{
     ))
   }
 
-  update(){
+  update() {
     super.update()
     this.bullets.map(b => b.update())
     this.bullets = this.bullets.filter(b => !b.isGone())
   }
 
-  show(){
+  show() {
     super.show()
     this.bullets.map(b => b.show())
   }
 }
 
-class Bullet extends Ball{
-  constructor(x, y, heading, speed, col){
+class Bullet extends Ball {
+  constructor(x, y, heading, speed, col) {
     super(x, y, 16, null, col || '#111', heading.x * speed, heading.y * speed)
   }
 
-  isGone(){
+  isGone() {
     return this.position.x < 0 || this.position.x > width || this.position.y < 0 || this.position.y > height
   }
 }
@@ -256,9 +256,9 @@ class Firebase {
     })
   }
 
-  listen(onUpdate, limit, sort, dir='desc') {
+  listen(onUpdate, limit, sort, dir = 'desc') {
     var q = this.ref.orderBy(sort, dir)
-    if(limit) q = q.limit(limit)
+    if (limit) q = q.limit(limit)
     return q.onSnapshot(snap => {
       var list = []
       snap.forEach(doc => {
@@ -282,19 +282,24 @@ class Firebase {
 }
 
 class Box {
-  constructor(x, y, w, h, col, xSpeed, ySpeed, bounds){
+  constructor(x, y, w, h, col, xSpeed, ySpeed, bounds) {
     this.width = w
     this.height = h
-    this.position = createVector(x,y)
-    this.velocity = createVector(xSpeed || 0, ySpeed || 0)
+    this.start = createVector(x, y)
+    this.position = this.start.copy()
     this.col = null
 
-    if(col) this.col = col
-    this.bounds = bounds || [false, false, false, false]
+    if (col) this.col = col
   }
 
-  show(){
+  show() {
     fill(this.col)
-    rect(this.position.x, this.position.y, this.width, this.height)
+    rect(this.start.x, this.start.y, this.width, this.height)
+  }
+
+  hit(ball) {
+    var closestX = constrain(ball.position.x, this.position.x, this.position.x + this.width)
+    var closestY = constrain(ball.position.y, this.position.y, this.position.y + this.height)
+    return dist(ball.position.x, ball.position.y, closestX, closestY) < ball.diam / 2
   }
 }
